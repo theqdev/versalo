@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="wrap bar">
+    <span>© 2026 Versalo</span>
+    <span>A fictional product, built as a demo.</span>
+  </div>
+</footer>
+
+<style>
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-bar) var(--gutter);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    border-inline-color: transparent;
+  }
+
+  @media (max-width: 560px) {
+    .bar {
+      flex-direction: column;
+    }
+  }
+</style>

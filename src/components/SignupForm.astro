@@ -1,0 +1,176 @@
+<form id="signup-form" class="form" novalidate>
+  <div class="field">
+    <label for="signup-name">Name</label>
+    <input
+      id="signup-name"
+      name="name"
+      type="text"
+      autocomplete="name"
+      placeholder="Ana García"
+      aria-describedby="signup-name-error"
+    />
+    <p id="signup-name-error" class="error" aria-live="polite"></p>
+  </div>
+
+  <div class="field">
+    <label for="signup-email">Email</label>
+    <input
+      id="signup-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      placeholder="ana@yourstore.com"
+      aria-describedby="signup-email-error"
+    />
+    <p id="signup-email-error" class="error" aria-live="polite"></p>
+  </div>
+
+  <button class="btn btn-lime submit" type="submit">Sign up for $19/month <span aria-hidden="true">→</span></button>
+</form>
+
+<div id="signup-success" class="success" role="status" tabindex="-1" hidden>
+  <p class="success-title">You're on the list.</p>
+  <p id="signup-success-text">Check your inbox: we've sent the link to install Versalo on your Shopify store.</p>
+</div>
+
+<style>
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  label {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-2) var(--space-row);
+    /* --fs-base (17px) also keeps iOS from zooming in on focus, which it does below 16px. */
+    font-size: var(--fs-base);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    line-height: var(--lh-body);
+  }
+
+  input::placeholder {
+    color: #767676;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--danger);
+    box-shadow: inset 0 0 0 1px var(--danger);
+  }
+
+  .error {
+    font-size: var(--fs-sm);
+    color: var(--danger);
+  }
+
+  /* Stays in the DOM for the live region; takes back the field gap while it has nothing to say. */
+  .error:empty {
+    margin-top: calc(-1 * var(--space-1));
+  }
+
+  .submit {
+    width: 100%;
+    /* Fields to button is a group break: --space-4 in total. */
+    margin-top: calc(var(--space-4) - var(--space-3));
+  }
+
+  .success {
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    background: var(--lime);
+  }
+
+  .success:focus {
+    outline: none;
+  }
+
+  .success-title {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+</style>
+
+<script>
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const form = document.getElementById("signup-form") as HTMLFormElement;
+  const success = document.getElementById("signup-success") as HTMLElement;
+  const successText = document.getElementById("signup-success-text") as HTMLElement;
+  const nameInput = form.elements.namedItem("name") as HTMLInputElement;
+  const emailInput = form.elements.namedItem("email") as HTMLInputElement;
+
+  const setError = (input: HTMLInputElement, message: string) => {
+    const error = document.getElementById(`${input.id}-error`) as HTMLElement;
+    error.textContent = message;
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  };
+
+  const validate = () => {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const nameError = name ? "" : "Enter your name.";
+    const emailError = !email
+      ? "Enter your email address."
+      : EMAIL_PATTERN.test(email)
+        ? ""
+        : "Enter a valid email address, like ana@yourstore.com.";
+    setError(nameInput, nameError);
+    setError(emailInput, emailError);
+    return { name, valid: !nameError && !emailError, firstInvalid: nameError ? nameInput : emailError ? emailInput : null };
+  };
+
+  // Once a field has shown an error, re-check it as the visitor types so the message clears right away.
+  for (const input of [nameInput, emailInput]) {
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") validate();
+    });
+  }
+
+  let submitted = false;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (submitted) return;
+
+    const { name, valid, firstInvalid } = validate();
+    if (!valid) {
+      firstInvalid?.focus();
+      return;
+    }
+
+    submitted = true;
+    successText.textContent = `Thanks, ${name}. Check your inbox: we've sent the link to install Versalo on your Shopify store.`;
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+
+    window.dataLayer.push({event: "generate_lead", plan: "starter"});
+  });
+</script>

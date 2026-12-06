@@ -1,0 +1,175 @@
+---
+const languages = [
+  ["DE", "Deutsch"],
+  ["ES", "Español"],
+  ["FR", "Français"],
+  ["JA", "日本語"],
+  ["PT", "Português"],
+  ["IT", "Italiano"],
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid">
+    <div class="main">
+      <p class="eyebrow">Shopify app · 30 languages · 1 click</p>
+      <!-- Two phrase-sized inline blocks: the line falls between them, never inside "by Friday",
+           while the text (and innerText) stays exactly "Sell in 30 languages by Friday". -->
+      <h1 id="hero-title"><span class="phrase">Sell in 30 languages</span> <span class="phrase promise">by Friday</span></h1>
+      <p class="lead">
+        One click translates your whole Shopify store. Your next customers in Madrid, Munich and Osaka can buy
+        this week.
+      </p>
+      <div class="actions">
+        <a class="btn btn-lime" href="#signup">Start for $19/month <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#benefits">How it works</a>
+      </div>
+    </div>
+
+    <aside class="langs" aria-label="Some of the 30 languages">
+      <ul>
+        {
+          languages.map(([code, name]) => (
+            <li>
+              <span class="code">{code}</span>
+              <span lang={code.toLowerCase()}>{name}</span>
+            </li>
+          ))
+        }
+        <li class="more"><span class="code">+24</span><span>more, live with one click</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-block) var(--gutter);
+    border-right: 1px solid var(--line);
+  }
+
+  h1 {
+    /* "Sell in 30 languages" is ~8.1em wide; 7vw (capped at 5.5rem) keeps it on one line in the 2fr column. */
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    font-weight: 600;
+  }
+
+  .phrase {
+    display: inline-block;
+  }
+
+  .promise {
+    margin-top: 0.06em;
+    margin-left: -0.06em;
+    padding: 0 0.06em 0.04em;
+    background: var(--lime);
+  }
+
+  .lead {
+    max-width: 36rem;
+    font-size: var(--fs-lead);
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    /* A group break, not a stack step: lead to buttons is --space-4. */
+    margin-top: calc(var(--space-4) - var(--space-3));
+  }
+
+  .langs ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .langs li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-row) var(--gutter);
+    border-bottom: 1px solid var(--soft-line);
+  }
+
+  .langs li:last-child {
+    border-bottom: 0;
+  }
+
+  .code {
+    width: 2.25rem;
+  }
+
+  .more {
+    background: var(--lime);
+    font-weight: 500;
+  }
+
+  .more .code {
+    color: var(--ink);
+  }
+
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Single column: the headline gets the full width again. */
+    h1 {
+      font-size: clamp(2.75rem, 10.4vw, 5.5rem);
+    }
+
+    .langs ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .langs li {
+      border-right: 1px solid var(--soft-line);
+    }
+
+    .langs li:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .langs li.more {
+      grid-column: 1 / -1;
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    /* Phones: three lines ("Sell in 30 / languages / by Friday"), as big as "languages" allows. */
+    h1 {
+      font-size: min(15vw, 4.5rem);
+    }
+
+    .actions {
+      flex-direction: column;
+    }
+  }
+</style>

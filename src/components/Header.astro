@@ -1,0 +1,78 @@
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Versalo home">VERSALO<span aria-hidden="true">®</span></a>
+    <nav aria-label="Main">
+      <a class="nav-link" href="#benefits">Benefits</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-cta" href="#signup">Sign up</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--gutter);
+    border-inline-color: transparent;
+  }
+
+  /* Logo and links get the same 44px tap height as the Sign up button. */
+  .logo,
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .logo {
+    font-weight: 600;
+    letter-spacing: var(--ls-caps);
+    text-decoration: none;
+  }
+
+  .logo span {
+    font-weight: 400;
+    font-size: 0.75em;
+    vertical-align: super;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-sm);
+  }
+
+  .nav-link {
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    background: var(--lime);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media (max-width: 560px) {
+    .nav-link {
+      display: none;
+    }
+  }
+</style>

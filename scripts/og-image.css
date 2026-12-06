@@ -1,0 +1,18 @@
+/* Styles for scripts/og-image.html. render-og.cjs fills in FONT_URL and inlines this file. */
+@font-face { font-family: "Inter Tight"; src: url("FONT_URL") format("woff2"); font-weight: 400 600; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; background: #fff; color: #0a0a0a; font-family: "Inter Tight", system-ui, sans-serif; }
+.frame { position: absolute; inset: 32px; border: 2px solid #0a0a0a; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto 1fr; }
+.top { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 20px 36px; border-bottom: 2px solid #0a0a0a; font-size: 22px; }
+.top b { font-weight: 600; letter-spacing: 0.04em; }
+.main { padding: 40px 36px; border-right: 2px solid #0a0a0a; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+/* "Sell in 30 languages" is ~8.1em: 82px keeps it on one line in the 2fr column, like the page hero. */
+h1 { font-size: 82px; line-height: 0.95; letter-spacing: -0.045em; font-weight: 600; }
+.phrase { display: inline-block; }
+.promise { margin-top: 0.06em; margin-left: -0.06em; padding: 0 0.06em 0.04em; background: #d4ff3a; }
+.sub { font-size: 26px; color: #555; }
+.side { display: flex; flex-direction: column; }
+.side div { flex: 1; display: flex; align-items: center; gap: 18px; padding: 0 28px; border-bottom: 1px solid #e4e4e4; font-size: 26px; }
+.side span { font-size: 18px; font-weight: 600; color: #555; width: 34px; }
+.side .price { background: #d4ff3a; border-bottom: 0; border-top: 2px solid #0a0a0a; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; gap: 4px; }
+.side .price small { font-size: 22px; font-weight: 400; letter-spacing: 0; }

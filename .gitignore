@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.env
+.env.*
+!.env.example
+scripts/.shots
+scripts/.libs
+.idea/
+.claude/
